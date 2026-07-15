@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - AI Project Copilot</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#050505,#000b3d);
+    min-height:100vh;
+    color:white;
+}
+
+/* Navbar */
+.navbar{
+    background:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+}
+
+.logo{
+    font-size:2rem;
+    font-weight:bold;
+    color:#2196f3;
+}
+
+.nav-links a{
+    text-decoration:none;
+    margin-left:25px;
+    color:#2196f3;
+    font-weight:bold;
+}
+
+.nav-links a:hover{
+    color:#0d47a1;
+}
+
+/* Dashboard Container */
+.container{
+    width:90%;
+    max-width:1100px;
+    margin:40px auto;
+}
+
+/* Welcome Card */
+.welcome-card{
+    background:rgba(255,255,255,0.08);
+    padding:25px;
+    border-radius:15px;
+    backdrop-filter:blur(10px);
+    margin-bottom:30px;
+    text-align:center;
+}
+
+.welcome-card h1{
+    color:#4da3ff;
+    margin-bottom:10px;
+}
+
+.welcome-card p{
+    color:#ddd;
+}
+
+/* Main Grid */
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:25px;
+}
+
+/* Form Card */
+.form-card{
+    background:white;
+    color:black;
+    padding:30px;
+    border-radius:20px;
+}
+
+.form-card h2{
+    color:#1565c0;
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+input,
+textarea,
+select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:15px;
+}
+
+textarea{
+    resize:none;
+    height:120px;
+}
+
+.generate-btn{
+    width:100%;
+    margin-top:25px;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#1565c0;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.generate-btn:hover{
+    background:#0d47a1;
+    transform:translateY(-2px);
+}
+
+/* Recent Projects */
+.side-card{
+    background:rgba(255,255,255,0.08);
+    padding:25px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+}
+
+.side-card h2{
+    color:#4da3ff;
+    margin-bottom:20px;
+}
+
+.project-item{
+    background:white;
+    color:black;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.project-item:hover{
+    transform:translateY(-3px);
+}
+
+.project-item h4{
+    color:#1565c0;
+    margin-bottom:5px;
+}
+
+.project-item p{
+    font-size:14px;
+    color:#666;
+}
+
+/* Features */
+.features{
+    margin-top:40px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.feature-card{
+    background:white;
+    color:black;
+    text-align:center;
+    padding:25px;
+    border-radius:20px;
+}
+
+.feature-card h3{
+    color:#1565c0;
+    margin-bottom:10px;
+}
+
+.feature-card p{
+    color:#666;
+}
+
+/* Responsive */
+@media(max-width:900px){
+
+    .dashboard-grid{
+        grid-template-columns:1fr;
+    }
+
+    .features{
+        grid-template-columns:1fr;
+    }
+
+    .navbar{
+        flex-direction:column;
+        gap:15px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">AI Project Copilot 🚀</div>
+
+    <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/history">History</a>
+    <a href="/about">About Us</a>
+</div>
+</nav>
+
+<div class="container">
+
+    <!-- Welcome Section -->
+    <div class="welcome-card">
+        <h1>Welcome Back 👋</h1>
+        <p>
+            Turn your project idea into a complete development plan using AI.
+        </p>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard-grid">
+
+        <!-- Form -->
+       <div class="form-card">
+
+    <h2>Create New Project</h2>
+
+    <form action="/generate" method="POST">
+
+        <label>Project Title</label>
+        <input
+            type="text"
+            name="title"
+            placeholder="Enter project title"
+            required
+        >
+
+        <label>Project Description</label>
+        <textarea
+            name="description"
+            placeholder="Describe your project idea..."
+            required
+        ></textarea>
+
+        <label>Project Domain</label>
+        <select name="domain">
+            <option>AI/ML</option>
+            <option>Web Development</option>
+            <option>Mobile App</option>
+            <option>Cyber Security</option>
+            <option>IoT</option>
+            <option>Data Science</option>
+        </select>
+
+        <label>Difficulty Level</label>
+        <select name="difficulty">
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+        </select>
+
+        <button type="submit" class="generate-btn">
+            Generate Project Plan
+        </button>
+
+    </form>
+
+</div>
+
+
+            
+        
+
+        <!-- Recent Projects -->
+        <div class="side-card">
+
+            <h2>Recent Projects</h2>
+
+            <div class="project-item">
+                <h4>Smart Attendance System</h4>
+                <p>Generated Today</p>
+            </div>
+
+            <div class="project-item">
+                <h4>Vendor Management Portal</h4>
+                <p>Generated Yesterday</p>
+            </div>
+
+            <div class="project-item">
+                <h4>AI Resume Builder</h4>
+                <p>Generated 2 Days Ago</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Features -->
+    <div class="features">
+
+        <div class="feature-card">
+            <h3>💡 Idea Analysis</h3>
+            <p>
+                AI understands your idea and converts it into a structured project.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>⚙️ Tech Stack</h3>
+            <p>
+                Get technology recommendations tailored to your project.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🗺️ Roadmap</h3>
+            <p>
+                Receive a step-by-step development roadmap instantly.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

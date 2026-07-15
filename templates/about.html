@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - AI Project Copilot</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#050505,#000b3d);
+    color:white;
+    min-height:100vh;
+}
+
+/* Navbar */
+.navbar{
+    background:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+}
+
+.logo{
+    font-size:2rem;
+    font-weight:bold;
+    color:#2196f3;
+}
+
+.nav-links a{
+    text-decoration:none;
+    margin-left:25px;
+    color:#2196f3;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#0d47a1;
+}
+
+/* Container */
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:40px auto;
+}
+
+/* Hero Section */
+.hero{
+    text-align:center;
+    padding:60px 30px;
+    background:rgba(255,255,255,0.08);
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+}
+
+.hero h1{
+    font-size:3rem;
+    color:#4da3ff;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:1.1rem;
+    color:#ddd;
+    max-width:850px;
+    margin:auto;
+    line-height:1.8;
+}
+
+/* Section */
+.section{
+    margin-top:50px;
+}
+
+.section-title{
+    text-align:center;
+    color:#4da3ff;
+    font-size:2rem;
+    margin-bottom:25px;
+}
+
+/* Mission */
+.mission{
+    background:rgba(255,255,255,0.08);
+    padding:35px;
+    border-radius:20px;
+    text-align:center;
+    line-height:1.8;
+    color:#f0f0f0;
+}
+
+/* Feature Cards */
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    color:black;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    transition:all 0.3s ease;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+}
+
+.card h3{
+    color:#1565c0;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#666;
+    line-height:1.6;
+}
+
+/* Footer */
+.footer{
+    margin-top:60px;
+    text-align:center;
+    padding:25px;
+    color:#bbb;
+    border-top:1px solid rgba(255,255,255,0.1);
+}
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .hero h1{
+        font-size:2.2rem;
+    }
+
+    .section-title{
+        font-size:1.7rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">AI Project Copilot 🚀</div>
+
+   <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/history">History</a>
+    <a href="/about">About Us</a>
+</div>
+</nav>
+
+<div class="container">
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>About AI Project Copilot</h1>
+
+        <p>
+            AI Project Copilot helps students, developers, and innovators
+            transform simple project ideas into complete development plans.
+            Generate project architecture, technology recommendations,
+            implementation roadmaps, and documentation instantly using AI.
+        </p>
+    </section>
+
+    <!-- Mission -->
+    <section class="section">
+        <h2 class="section-title">Our Mission</h2>
+
+        <div class="mission">
+            To simplify project planning and empower students to build
+            innovative solutions faster through AI-generated guidance,
+            architecture recommendations, and structured development roadmaps.
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section">
+        <h2 class="section-title">What We Offer</h2>
+
+        <div class="card-grid">
+
+            <div class="card">
+                <h3>💡 Idea to Project</h3>
+                <p>
+                    Convert simple ideas into structured software projects instantly.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>⚙️ Tech Stack Suggestion</h3>
+                <p>
+                    AI recommends the best technologies and tools for your project.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🧠 Smart Architecture</h3>
+                <p>
+                    Generate architecture, modules, and workflow automatically.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>
+            © 2026 AI Project Copilot | Built for Students & Developers 🚀
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

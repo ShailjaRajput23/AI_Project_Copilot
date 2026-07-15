@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Project History - AI Project Copilot</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#050505,#000b3d);
+    min-height:100vh;
+    color:white;
+}
+
+/* Navbar */
+
+.navbar{
+    background:white;
+    padding:18px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#2196f3;
+}
+
+.nav-links{
+    display:flex;
+    gap:20px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#1565c0;
+    font-weight:bold;
+}
+
+.nav-links a:hover{
+    color:#0d47a1;
+}
+
+/* Container */
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:40px auto;
+}
+
+/* Header */
+
+.header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.header h1{
+    color:#4da3ff;
+    margin-bottom:10px;
+}
+
+.header p{
+    color:#ddd;
+}
+
+/* Search */
+
+.search-box{
+    display:flex;
+    justify-content:center;
+    margin-bottom:30px;
+}
+
+.search-box form{
+    width:100%;
+    max-width:700px;
+    display:flex;
+    gap:10px;
+}
+
+.search-box input{
+    flex:1;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+}
+
+.search-box button{
+
+    background:#1565c0;
+    color:white;
+    border:none;
+    padding:14px 22px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.search-box button:hover{
+    background:#0d47a1;
+}
+
+/* Cards */
+
+.card{
+    background:white;
+    color:black;
+    border-radius:18px;
+    padding:25px;
+    margin-bottom:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+.card h2{
+    color:#1565c0;
+    margin-bottom:15px;
+}
+
+.card p{
+    margin-bottom:10px;
+    line-height:1.6;
+}
+
+.date{
+    color:gray;
+    margin-top:15px;
+}
+
+/* Buttons */
+
+.button-group{
+    margin-top:20px;
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.btn{
+
+    text-decoration:none;
+    padding:12px 20px;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+.view-btn{
+    background:#1565c0;
+    color:white;
+}
+
+.delete-btn{
+    background:#d32f2f;
+    color:white;
+}
+
+.view-btn:hover{
+    background:#0d47a1;
+}
+
+.delete-btn:hover{
+    background:#b71c1c;
+}
+
+/* No Projects */
+
+.empty{
+
+    text-align:center;
+    background:white;
+    color:black;
+    padding:40px;
+    border-radius:20px;
+}
+
+.empty h2{
+    color:#1565c0;
+    margin-bottom:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">
+AI Project Copilot 🚀
+</div>
+
+<div class="nav-links">
+
+<a href="/">Home</a>
+
+<a href="/dashboard">Dashboard</a>
+
+<a href="/about">About</a>
+
+</div>
+
+</nav>
+
+
+<div class="container">
+
+<div class="header">
+
+<h1>Project History</h1>
+
+<p>All AI generated projects are stored here.</p>
+
+</div>
+
+
+<div class="search-box">
+
+<form action="/search" method="GET">
+
+<input
+type="text"
+name="keyword"
+placeholder="Search by title, description or domain">
+
+<button type="submit">
+
+Search
+
+</button>
+
+</form>
+
+</div>
+
+
+{% if projects %}
+
+{% for project in projects %}
+
+<div class="card">
+
+<h2>{{ project["title"] }}</h2>
+
+<p>
+
+<b>Description :</b>
+
+{{ project["description"] }}
+
+</p>
+
+<p>
+
+<b>Domain :</b>
+
+{{ project["domain"] }}
+
+</p>
+
+<p>
+
+<b>Difficulty :</b>
+
+{{ project["difficulty"] }}
+
+</p>
+
+<p class="date">
+
+Generated :
+
+{{ project["created_at"] }}
+
+</p>
+
+
+<div class="button-group">
+
+<a
+href="/project/{{ project['id'] }}"
+class="btn view-btn">
+
+View Project
+
+</a>
+
+<a
+href="/delete/{{ project['id'] }}"
+class="btn delete-btn"
+onclick="return confirm('Delete this project?')">
+
+Delete
+
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div class="empty">
+
+<h2>No Projects Found</h2>
+
+<p>
+
+Generate your first AI project from the Dashboard.
+
+</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

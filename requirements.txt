@@ -1,0 +1,4 @@
+flask
+ollama
+scikit-learn
+pandas
